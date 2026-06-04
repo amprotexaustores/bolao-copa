@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão da Copa 2026 – Amprot</title>
+<meta name="description" content="Bolão exclusivo da Copa do Mundo 2026 para clientes Amprot. Faça seus palpites!">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a6b2e;--green-light:#22913d;--green-dark:#0f4019;
+  --gold:#f5c400;--gold-dark:#c99b00;
+  --bg:#0a1f0f;--card:#0e2a15;--card2:#122e18;
+  --text:#e8f5ea;--muted:#7ab58a;--border:#1e4028;
+  --win:#22913d;
+}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+header{background:linear-gradient(135deg,#0f4019 0%,#1a6b2e 60%,#22913d 100%);padding:0;position:relative;overflow:hidden}
+header::before{content:'⚽';position:absolute;right:-20px;top:-20px;font-size:180px;opacity:.06;transform:rotate(-15deg)}
+header::after{content:'🏆';position:absolute;left:10px;bottom:-30px;font-size:140px;opacity:.06}
+.hdr{max-width:980px;margin:0 auto;padding:22px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo-badge{background:var(--gold);color:#0f4019;font-family:'Bebas Neue',cursive;font-size:12px;letter-spacing:1px;padding:5px 12px;border-radius:4px;flex-shrink:0;font-weight:700}
+.hdr-title h1{font-family:'Bebas Neue',cursive;font-size:32px;letter-spacing:2px;color:#fff;line-height:1}
+.hdr-title p{color:rgba(255,255,255,.65);font-size:13px;margin-top:2px}
+.hdr-meta{margin-left:auto;text-align:right}
+.pill{background:rgba(245,196,0,.15);border:1px solid rgba(245,196,0,.3);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:4px}
+.hdr-meta a{display:block;color:rgba(255,255,255,.45);font-size:11px;text-decoration:none}
+.hdr-meta a:hover{color:#fff}
+
+.view{display:none;max-width:980px;margin:0 auto;padding:28px 20px}
+.view.active{display:block}
+
+/* REGISTER */
+.reg-wrap{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+.reg-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;flex:1;min-width:280px;max-width:420px}
+.reg-card h2{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
+.reg-card p{color:var(--muted);font-size:13px;margin-bottom:24px;line-height:1.5}
+label{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:5px}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:#0a1f0f;border:1.5px solid var(--border);border-radius:7px;padding:11px 13px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;transition:border .2s;margin-bottom:16px;display:block}
+input:focus{outline:none;border-color:var(--green-light)}
+.btn-primary{width:100%;background:var(--gold);color:#0f4019;font-family:'Bebas Neue',cursive;font-weight:700;font-size:18px;letter-spacing:1px;border:none;border-radius:8px;padding:13px;cursor:pointer;transition:all .2s}
+.btn-primary:hover{background:var(--gold-dark)}
+.err{color:#f87171;font-size:12px;margin-top:-12px;margin-bottom:12px;display:none}
+
+.reg-info{flex:1;min-width:240px}
+.reg-info h3{font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:1px;color:var(--gold);margin-bottom:14px}
+.group-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gp-box{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:8px 10px}
+.gp-box .glabel{font-family:'Bebas Neue',cursive;font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:4px}
+.gp-box .gteam{font-size:11px;color:var(--muted);padding:1px 0}
+.gp-box .gteam.bold{color:var(--text);font-weight:600}
+
+/* FASE GRUPOS */
+.groups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+@media(max-width:700px){.groups-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.groups-grid{grid-template-columns:1fr}}
+.group-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.group-header{background:var(--card2);padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+.group-header .gletter{font-family:'Bebas Neue',cursive;font-size:16px;color:var(--gold);letter-spacing:1px}
+.group-header .gcity{font-size:10px;color:var(--muted)}
+.team-entry{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--border);cursor:pointer;transition:background .15s;position:relative}
+.team-entry:hover{background:rgba(255,255,255,.04)}
+.team-entry.sel{background:rgba(34,145,61,.18)}
+.team-entry.sel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--win)}
+.team-entry.eliminated{opacity:.35}
+.team-entry .tflag{font-size:18px;width:26px;text-align:center;flex-shrink:0}
+.team-entry .tname{flex:1;font-size:13px;font-weight:500}
+.team-entry .tpos{font-size:10px;color:var(--muted);margin-left:auto;min-width:14px;text-align:center}
+.team-entry .tcheck{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border);margin-left:6px;flex-shrink:0;transition:all .2s}
+.team-entry.sel .tcheck{background:var(--win);border-color:var(--win)}
+
+.pick-hint{background:var(--card2);border:1px dashed var(--border);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pick-hint strong{color:var(--text)}
+
+/* MATA-MATA */
+.mm-section{margin-bottom:28px}
+.phase-title{font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:2px;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:7px;margin-bottom:14px}
+.matches-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.matches-grid{grid-template-columns:1fr}}
+.match-card{background:var(--card);border:1px solid var(--border);border-radius:9px;overflow:hidden;transition:border .2s}
+.match-card:hover{border-color:#2a5a38}
+.mcard-hdr{background:var(--card2);padding:6px 12px;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.mcard-body{padding:8px 12px}
+.mteam{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;border-radius:5px;transition:background .15s;position:relative}
+.mteam:hover:not(.locked){background:rgba(255,255,255,.04)}
+.mteam.sel{background:rgba(34,145,61,.18)}
+.mteam.sel::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:3px;background:var(--win);border-radius:0 2px 2px 0}
+.mteam.locked{opacity:.35;cursor:not-allowed}
+.mteam .mflag{font-size:19px;width:24px;text-align:center;flex-shrink:0}
+.mteam .mname{flex:1;font-size:13px;font-weight:500}
+.mteam .mdot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--border);margin-left:auto;transition:all .2s;flex-shrink:0}
+.mteam.sel .mdot{background:var(--win);border-color:var(--win)}
+.mvs{text-align:center;font-family:'Bebas Neue',cursive;font-size:10px;color:var(--muted);letter-spacing:2px;padding:1px 0}
+
+/* CHAMPION */
+.champion-wrap{text-align:center;margin-bottom:28px}
+.champ-card{background:linear-gradient(135deg,var(--green-dark),#1a5a25);border:2px solid var(--gold);border-radius:14px;padding:24px;max-width:320px;margin:0 auto}
+.champ-card .trophy{font-size:44px;margin-bottom:6px}
+.champ-card h3{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:2px;color:var(--gold)}
+.champ-name{font-size:24px;font-weight:700;margin-top:10px;color:#fff;min-height:36px}
+.champ-flag{font-size:36px;display:block;margin-bottom:3px}
+
+/* PROGRESS */
+.prog-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:22px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s}
+.prog-label{font-size:11px;color:var(--muted);margin-bottom:6px;text-align:right}
+
+.btn-submit{display:block;margin:22px auto 0;background:var(--gold);color:#0f4019;font-family:'Bebas Neue',cursive;font-weight:700;font-size:18px;letter-spacing:1px;border:none;border-radius:9px;padding:14px 44px;cursor:pointer;transition:all .2s}
+.btn-submit:hover{background:var(--gold-dark);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* SUCESSO */
+.suc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:40px 32px;text-align:center;max-width:480px;margin:0 auto}
+.suc-card .icon{font-size:56px;margin-bottom:12px}
+.suc-card h2{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:1px;color:var(--gold);margin-bottom:8px}
+.suc-card p{color:var(--muted);line-height:1.6;font-size:14px}
+.sum-box{background:var(--bg);border-radius:9px;padding:16px;margin-top:20px;text-align:left}
+.sum-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sum-row:last-child{border-bottom:none}
+.sum-row .sl{color:var(--muted)}
+.sum-row .sv{font-weight:600;color:var(--text)}
+.btn-restart{margin-top:20px;background:transparent;border:1.5px solid var(--border);color:var(--muted);font-family:'Bebas Neue',cursive;font-size:15px;letter-spacing:.5px;border-radius:7px;padding:9px 24px;cursor:pointer;transition:all .2s}
+.btn-restart:hover{border-color:var(--green-light);color:var(--text)}
+
+.nav-btns{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.nav-btn{background:var(--card);border:1px solid var(--border);border-radius:7px;color:var(--muted);font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:1px;padding:8px 16px;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--green-light);color:var(--text)}
+.nav-btn.go{background:var(--gold);border-color:var(--gold);color:#0f4019;margin-left:auto}
+.nav-btn.go:hover{background:var(--gold-dark)}
+.nav-btn.go:disabled{opacity:.35;cursor:not-allowed;background:var(--gold)}
+
+.user-tag{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:6px 14px;font-size:12px;color:var(--muted);display:inline-block;margin-bottom:16px}
+.user-tag strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo-badge">AMPROT</div>
+    <div class="hdr-title">
+      <h1>Bolão da Copa 2026</h1>
+      <p>Grupos e times oficiais — Copa do Mundo EUA / Canadá / México</p>
+    </div>
+    <div class="hdr-meta">
+      <div class="pill">🏆 FIFA World Cup 2026</div>
+      <a href="https://www.amprot.com.br" target="_blank">www.amprot.com.br ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- CADASTRO -->
+<div class="view active" id="v-reg">
+  <div class="reg-wrap">
+    <div class="reg-card">
+      <h2>Faça seu cadastro</h2>
+      <p>Preencha seus dados para participar do bolão exclusivo dos clientes Amprot. Você vai palpitar em todos os grupos e no mata-mata completo!</p>
+      <label>Nome completo</label>
+      <input type="text" id="rn" placeholder="Ex: João Silva">
+      <div class="err" id="en">Informe seu nome.</div>
+      <label>E-mail</label>
+      <input type="email" id="re" placeholder="seu@email.com">
+      <div class="err" id="ee">Informe um e-mail válido.</div>
+      <label>Telefone / WhatsApp</label>
+      <input type="tel" id="rt" placeholder="(11) 99999-9999">
+      <div class="err" id="et">Informe seu telefone.</div>
+      <button class="btn-primary" onclick="goGroups()">Começar palpites →</button>
+    </div>
+    <div class="reg-info">
+      <h3>Os 12 Grupos Oficiais</h3>
+      <div class="group-preview" id="gp-preview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE DE GRUPOS -->
+<div class="view" id="v-groups">
+  <div class="user-tag">Participante: <strong id="u-disp"></strong></div>
+  <div class="pick-hint">⚽ <span><strong>Escolha 2 classificados</strong> de cada grupo (1º e 2º lugar).</span></div>
+  <div class="prog-label" id="gprog-label">0 de 24 classificados escolhidos</div>
+  <div class="prog-bar"><div class="prog-fill" id="gprog" style="width:0%"></div></div>
+  <div class="groups-grid" id="groups-grid"></div>
+  <div class="nav-btns">
+    <button class="nav-btn go" id="btn-go-mm" onclick="goMM()" disabled>Ir para o Mata-Mata →</button>
+  </div>
+</div>
+
+<!-- MATA-MATA -->
+<div class="view" id="v-mm">
+  <div class="user-tag">Participante: <strong id="u-disp2"></strong></div>
+  <div class="prog-label" id="mmprog-label">0 de 20 jogos preenchidos</div>
+  <div class="prog-bar"><div class="prog-fill" id="mmprog" style="width:0%"></div></div>
+
+  <div class="mm-section">
+    <div class="phase-title">⚔️ 16-avos de Final</div>
+    <div class="matches-grid" id="r16-grid"></div>
+  </div>
+  <div class="mm-section">
+    <div class="phase-title">🔥 Oitavas de Final</div>
+    <div class="matches-grid" id="qf-grid"></div>
+  </div>
+  <div class="mm-section">
+    <div class="phase-title">🌟 Quartas de Final</div>
+    <div class="matches-grid" id="sf-grid"></div>
+  </div>
+  <div class="mm-section">
+    <div class="phase-title">💥 Semifinais</div>
+    <div class="matches-grid" id="semi-grid"></div>
+  </div>
+  <div class="mm-section">
+    <div class="phase-title">🏟️ Final</div>
+    <div class="matches-grid" id="f-grid" style="grid-template-columns:1fr;max-width:360px"></div>
+  </div>
+
+  <div class="champion-wrap">
+    <div class="phase-title" style="max-width:320px;margin:0 auto 14px">🏆 Meu Campeão</div>
+    <div class="champ-card">
+      <div class="trophy">🏆</div>
+      <h3>Campeão do Mundo 2026</h3>
+      <div class="champ-name" id="champ-disp"><span style="color:var(--muted);font-size:14px;font-weight:400">Conclua a final acima</span></div>
+    </div>
+    <button class="btn-submit" id="btn-sub" onclick="submitAll()" disabled>Confirmar palpites ✓</button>
+  </div>
+  <div class="nav-btns" style="margin-top:20px">
+    <button class="nav-btn" onclick="back()">← Voltar aos Grupos</button>
+  </div>
+</div>
+
+<!-- SUCESSO -->
+<div class="view" id="v-suc">
+  <div class="suc-card">
+    <div class="icon">🎉</div>
+    <h2>Palpite Registrado!</h2>
+    <p>Obrigado por participar do Bolão Amprot Copa 2026.<br>Boa sorte! Que seu campeão vença.</p>
+    <div class="sum-box" id="sum-box"></div>
+    <button class="btn-restart" onclick="restart()">Fazer novo palpite</button>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  {id:'A',label:'Cidade do México / Guadalajara',teams:[
+    {name:'México',flag:'🇲🇽'},{name:'África do Sul',flag:'🇿🇦'},{name:'Coreia do Sul',flag:'🇰🇷'},{name:'Rep. Tcheca',flag:'🇨🇿'}
+  ]},
+  {id:'B',label:'Toronto / Vancouver / Seattle',teams:[
+    {name:'Canadá',flag:'🇨🇦'},{name:'Bósnia-Herz.',flag:'🇧🇦'},{name:'Catar',flag:'🇶🇦'},{name:'Suíça',flag:'🇨🇭'}
+  ]},
+  {id:'C',label:'Boston / Nova York / Miami',teams:[
+    {name:'Brasil',flag:'🇧🇷'},{name:'Marrocos',flag:'🇲🇦'},{name:'Haiti',flag:'🇭🇹'},{name:'Escócia',flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'}
+  ]},
+  {id:'D',label:'Los Angeles / San Francisco',teams:[
+    {name:'Estados Unidos',flag:'🇺🇸'},{name:'Paraguai',flag:'🇵🇾'},{name:'Austrália',flag:'🇦🇺'},{name:'Turquia',flag:'🇹🇷'}
+  ]},
+  {id:'E',label:'Houston / Dallas / Kansas City',teams:[
+    {name:'Alemanha',flag:'🇩🇪'},{name:'Curaçao',flag:'🇨🇼'},{name:'Costa do Marfim',flag:'🇨🇮'},{name:'Equador',flag:'🇪🇨'}
+  ]},
+  {id:'F',label:'Seattle / LA / San Francisco',teams:[
+    {name:'Holanda',flag:'🇳🇱'},{name:'Japão',flag:'🇯🇵'},{name:'Ucrânia',flag:'🇺🇦'},{name:'Tunísia',flag:'🇹🇳'}
+  ]},
+  {id:'G',label:'Vancouver / Seattle',teams:[
+    {name:'Bélgica',flag:'🇧🇪'},{name:'Egito',flag:'🇪🇬'},{name:'Irã',flag:'🇮🇷'},{name:'Nova Zelândia',flag:'🇳🇿'}
+  ]},
+  {id:'H',label:'Kansas City / Dallas',teams:[
+    {name:'Espanha',flag:'🇪🇸'},{name:'Cabo Verde',flag:'🇨🇻'},{name:'Arábia Saudita',flag:'🇸🇦'},{name:'Uruguai',flag:'🇺🇾'}
+  ]},
+  {id:'I',label:'Filadélfia / Houston',teams:[
+    {name:'França',flag:'🇫🇷'},{name:'Senegal',flag:'🇸🇳'},{name:'Noruega',flag:'🇳🇴'},{name:'Iraque',flag:'🇮🇶'}
+  ]},
+  {id:'J',label:'Atlanta / Nova York / Miami',teams:[
+    {name:'Argentina',flag:'🇦🇷'},{name:'Argélia',flag:'🇩🇿'},{name:'Áustria',flag:'🇦🇹'},{name:'Jordânia',flag:'🇯🇴'}
+  ]},
+  {id:'K',label:'Boston / Filadélfia',teams:[
+    {name:'Portugal',flag:'🇵🇹'},{name:'Uzbequistão',flag:'🇺🇿'},{name:'Colômbia',flag:'🇨🇴'},{name:'RD Congo',flag:'🇨🇩'}
+  ]},
+  {id:'L',label:'Nova York / Atlanta / Miami',teams:[
+    {name:'Inglaterra',flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},{name:'Croácia',flag:'🇭🇷'},{name:'Gana',flag:'🇬🇭'},{name:'Panamá',flag:'🇵🇦'}
+  ]},
+];
+
+// 16-avos: confrontos 1º vs 2º de grupos pareados + wildcards para 3ºs
+const R16 = [
+  {id:'r1', label:'Jogo 1', hg:'A',hp:1, ag:'B',ap:2},
+  {id:'r2', label:'Jogo 2', hg:'B',hp:1, ag:'A',ap:2},
+  {id:'r3', label:'Jogo 3', hg:'C',hp:1, ag:'F',ap:2},
+  {id:'r4', label:'Jogo 4', hg:'F',hp:1, ag:'C',ap:2},
+  {id:'r5', label:'Jogo 5', hg:'D',hp:1, ag:'E',ap:2},
+  {id:'r6', label:'Jogo 6', hg:'E',hp:1, ag:'D',ap:2},
+  {id:'r7', label:'Jogo 7', hg:'G',hp:1, ag:'H',ap:2},
+  {id:'r8', label:'Jogo 8', hg:'H',hp:1, ag:'G',ap:2},
+  {id:'r9', label:'Jogo 9', hg:'I',hp:1, ag:'J',ap:2},
+  {id:'r10',label:'Jogo 10',hg:'J',hp:1, ag:'I',ap:2},
+  {id:'r11',label:'Jogo 11',hg:'K',hp:1, ag:'L',ap:2},
+  {id:'r12',label:'Jogo 12',hg:'L',hp:1, ag:'K',ap:2},
+  {id:'r13',label:'Jogo 13 (Melhor 3º)', hw:'3º A/B/C', aw:'3º D/E/F'},
+  {id:'r14',label:'Jogo 14 (Melhor 3º)', hw:'3º G/H/I', aw:'3º J/K/L'},
+  {id:'r15',label:'Jogo 15 (Melhor 3º)', hw:'3º A/B/D', aw:'3º C/E/G'},
+  {id:'r16',label:'Jogo 16 (Melhor 3º)', hw:'3º H/I/J', aw:'3º F/K/L'},
+];
+
+// Oitavas, Quartas, Semis, Final
+const QF  = [{id:'q1',label:'QF 1',h:'r1',a:'r2'},{id:'q2',label:'QF 2',h:'r3',a:'r4'},{id:'q3',label:'QF 3',h:'r5',a:'r6'},{id:'q4',label:'QF 4',h:'r7',a:'r8'}];
+const SF  = [{id:'q5',label:'QF 5',h:'r9',a:'r10'},{id:'q6',label:'QF 6',h:'r11',a:'r12'},{id:'q7',label:'QF 7',h:'r13',a:'r14'},{id:'q8',label:'QF 8',h:'r15',a:'r16'}];
+const SEMI= [{id:'s1',label:'SF 1',h:'q1',a:'q2'},{id:'s2',label:'SF 2',h:'q3',a:'q4'},{id:'s3',label:'SF 3',h:'q5',a:'q6'},{id:'s4',label:'SF 4',h:'q7',a:'q8'}];
+const FNLS= [{id:'f1',label:'SF Final A',h:'s1',a:'s2'},{id:'f2',label:'SF Final B',h:'s3',a:'s4'}];
+const FIN = [{id:'fin',label:'Grande Final — 19 de Julho, MetLife Stadium',h:'f1',a:'f2'}];
+
+const gPicks={}, mmPicks={};
+let userData={};
+
+const el=id=>document.getElementById(id);
+const showView=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));el(id).classList.add('active');window.scrollTo(0,0);};
+
+function initPreview(){
+  el('gp-preview').innerHTML=GROUPS.map(g=>`
+    <div class="gp-box">
+      <div class="glabel">Grupo ${g.id}</div>
+      ${g.teams.map((t,i)=>`<div class="gteam${i===0?' bold':''}">${t.flag} ${t.name}</div>`).join('')}
+    </div>`).join('');
+}
+
+function goGroups(){
+  const n=el('rn').value.trim(),e=el('re').value.trim(),t=el('rt').value.trim();
+  let ok=true;
+  el('en').style.display=n?'none':'block'; if(!n)ok=false;
+  el('ee').style.display=(e&&e.includes('@'))?'none':'block'; if(!e||!e.includes('@'))ok=false;
+  el('et').style.display=t?'none':'block'; if(!t)ok=false;
+  if(!ok)return;
+  userData={n,e,t};
+  el('u-disp').textContent=n;
+  renderGroups();
+  showView('v-groups');
+}
+
+function renderGroups(){
+  el('groups-grid').innerHTML=GROUPS.map(g=>{
+    const sel=gPicks[g.id]||[];
+    return `<div class="group-card">
+      <div class="group-header"><span class="gletter">Grupo ${g.id}</span><span class="gcity">${g.label}</span></div>
+      ${g.teams.map((t,i)=>{
+        const pos=sel.indexOf(i)+1;
+        const cls=pos>0?'sel':(sel.length>=2?'eliminated':'');
+        return `<div class="team-entry ${cls}" onclick="pickGroup('${g.id}',${i})">
+          <span class="tflag">${t.flag}</span>
+          <span class="tname">${t.name}</span>
+          <span class="tpos">${pos>0?pos+'º':''}</span>
+          <div class="tcheck"></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+  updateGProg();
+}
+
+function pickGroup(gid,idx){
+  if(!gPicks[gid])gPicks[gid]=[];
+  const sel=gPicks[gid];
+  const i=sel.indexOf(idx);
+  if(i>=0)sel.splice(i,1);
+  else if(sel.length<2)sel.push(idx);
+  else return;
+  renderGroups();
+}
+
+function updateGProg(){
+  let done=0;
+  GROUPS.forEach(g=>{if((gPicks[g.id]||[]).length===2)done++;});
+  el('gprog').style.width=Math.round(done/12*100)+'%';
+  el('gprog-label').textContent=`${done*2} de 24 classificados escolhidos (${done}/12 grupos)`;
+  el('btn-go-mm').disabled=done<12;
+}
+
+function getGroupTeam(gid,pos){
+  const sel=gPicks[gid]||[];
+  if(pos===1&&sel.length>=1)return GROUPS.find(g=>g.id===gid).teams[sel[0]];
+  if(pos===2&&sel.length>=2)return GROUPS.find(g=>g.id===gid).teams[sel[1]];
+  return null;
+}
+
+function goMM(){
+  el('u-disp2').textContent=userData.n;
+  renderAllMM();
+  showView('v-mm');
+}
+
+function back(){showView('v-groups');}
+
+function getTeams(matchId){
+  const r=R16.find(m=>m.id===matchId);
+  if(r){
+    let home=r.hg?getGroupTeam(r.hg,r.hp):{name:r.hw,flag:'🌍',wc:true};
+    let away=r.ag?getGroupTeam(r.ag,r.ap):{name:r.aw,flag:'🌍',wc:true};
+    return{home,away};
+  }
+  const allNext=[...QF,...SF,...SEMI,...FNLS,...FIN];
+  const m=allNext.find(x=>x.id===matchId);
+  if(m)return{home:resolveWinner(m.h),away:resolveWinner(m.a)};
+  return{home:null,away:null};
+}
+
+function resolveWinner(mid){
+  const p=mmPicks[mid];
+  if(!p)return null;
+  const{home,away}=getTeams(mid);
+  return p==='h'?home:away;
+}
+
+function buildCard(matchId,label,phase){
+  const{home,away}=getTeams(matchId);
+  const pk=mmPicks[matchId];
+  const hN=home?(home.wc?home.name:home.name):'Aguardando...';
+  const hF=home?home.flag:'🔒';
+  const aN=away?(away.wc?away.name:away.name):'Aguardando...';
+  const aF=away?away.flag:'🔒';
+  const hLk=(!home||home.wc)?'locked':'';
+  const aLk=(!away||away.wc)?'locked':'';
+  return `<div class="match-card" id="mc-${matchId}">
+    <div class="mcard-hdr"><span>${label}</span><span>${phase}</span></div>
+    <div class="mcard-body">
+      <div class="mteam ${pk==='h'?'sel':''} ${hLk}" onclick="pickMM('${matchId}','h')">
+        <span class="mflag">${hF}</span><span class="mname">${hN}</span><div class="mdot"></div>
+      </div>
+      <div class="mvs">VS</div>
+      <div class="mteam ${pk==='a'?'sel':''} ${aLk}" onclick="pickMM('${matchId}','a')">
+        <span class="mflag">${aF}</span><span class="mname">${aN}</span><div class="mdot"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAllMM(){
+  el('r16-grid').innerHTML=R16.map(m=>buildCard(m.id,m.label,'16-avos')).join('');
+  el('qf-grid').innerHTML=QF.map(m=>buildCard(m.id,m.label,'Oitavas')).join('');
+  el('sf-grid').innerHTML=SF.map(m=>buildCard(m.id,m.label,'Oitavas')).join('');
+  el('semi-grid').innerHTML=[...SEMI].map(m=>buildCard(m.id,m.label,'Semifinal')).join('');
+  el('f-grid').innerHTML=[...FNLS,...FIN].map((m,i)=>buildCard(m.id,m.label,i<2?'Semifinal':'FINAL')).join('');
+  updateChamp();
+  updateMMProg();
+}
+
+function pickMM(matchId,side){
+  const{home,away}=getTeams(matchId);
+  if(side==='h'&&(!home||home.wc))return;
+  if(side==='a'&&(!away||away.wc))return;
+  const old=mmPicks[matchId];
+  if(old===side){delete mmPicks[matchId];}else{mmPicks[matchId]=side;}
+  // clear dependents
+  clearDownstream(matchId);
+  renderAllMM();
+}
+
+function clearDownstream(mid){
+  const all=[...QF,...SF,...SEMI,...FNLS,...FIN];
+  all.forEach(m=>{
+    if(m.h===mid||m.a===mid){
+      delete mmPicks[m.id];
+      clearDownstream(m.id);
+    }
+  });
+}
+
+function updateChamp(){
+  const c=resolveWinner('fin');
+  const d=el('champ-disp');
+  el('btn-sub').disabled=!c;
+  d.innerHTML=c?`<span class="champ-flag">${c.flag}</span>${c.name}`:'<span style="color:var(--muted);font-size:13px;font-weight:400">Conclua a final acima</span>';
+}
+
+function updateMMProg(){
+  const total=R16.length+QF.length+SF.length+SEMI.length+FNLS.length+FIN.length;
+  const done=Object.keys(mmPicks).length;
+  el('mmprog').style.width=Math.round(done/total*100)+'%';
+  el('mmprog-label').textContent=`${done} de ${total} jogos preenchidos`;
+}
+
+function submitAll(){
+  const c=resolveWinner('fin');
+  if(!c)return;
+  el('sum-box').innerHTML=`
+    <div class="sum-row"><span class="sl">Participante</span><span class="sv">${userData.n}</span></div>
+    <div class="sum-row"><span class="sl">E-mail</span><span class="sv">${userData.e}</span></div>
+    <div class="sum-row"><span class="sl">Telefone</span><span class="sv">${userData.t}</span></div>
+    <div class="sum-row"><span class="sl">🏆 Campeão escolhido</span><span class="sv">${c.flag} ${c.name}</span></div>
+    <div class="sum-row"><span class="sl">Grupos preenchidos</span><span class="sv">12 / 12</span></div>
+    <div class="sum-row"><span class="sl">Jogos do mata-mata</span><span class="sv">${Object.keys(mmPicks).length} / ${R16.length+QF.length+SF.length+SEMI.length+FNLS.length+FIN.length}</span></div>
+  `;
+  showView('v-suc');
+}
+
+function restart(){
+  GROUPS.forEach(g=>delete gPicks[g.id]);
+  Object.keys(mmPicks).forEach(k=>delete mmPicks[k]);
+  userData={};
+  ['rn','re','rt'].forEach(id=>el(id).value='');
+  showView('v-reg');
+}
+
+initPreview();
+</script>
+</body>
+</html>
